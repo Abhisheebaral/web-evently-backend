@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Evently colours, taken from the Figma design.
+   Use them as classes: bg-forest, text-gold, border-line ... */
+@theme inline {
+  --color-forest: #1f3a34;
+  --color-forest: #0e2b20;
+  --color-forest-dark: #091f17;
+  --color-gold: #d5a056;
+  --color-line: #e4dfd2;
+  --color-gold: #b8894a;
+  --color-rust: #b5562f;
+  --color-ink: #1c201d;
+  --color-muted: #66685f;
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-cormorant);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
