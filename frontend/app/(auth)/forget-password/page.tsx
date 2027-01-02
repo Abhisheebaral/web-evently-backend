@@ -8,15 +8,15 @@ export const metadata: Metadata = { title: "Forgot password | Evently" };
 export default function ForgetPasswordPage() {
   return (
     <AuthFrame
-      eyebrow="Account help"
-      title="Reset your password"
-      image="/images/login.png"
+      eyebrow="Your next chapter awaits"
+      title="A fresh start."
+      subtitle="Let's help you find your way back."
+      image="/images/couple.jpg"
     >
       <ForgetPasswordForm />
-      <p className="mt-6 text-center text-sm text-muted">
-        Remembered it?{" "}
-        <Link href="/login" className="font-semibold text-ink underline underline-offset-4">
-          Log in
+      <p className="mt-8 text-center text-sm">
+        <Link href="/login" className="border-b border-muted/40 pb-1 font-semibold text-ink">
+          Back to log in →
         </Link>
       </p>
     </AuthFrame>

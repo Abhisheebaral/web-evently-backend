@@ -7,9 +7,6 @@ type FormFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   // Optional button shown inside the input, on the right.
   action?: React.ReactNode;
 };
-
-// One form field: label, input and error message.
-// Reused by every form so the code is written only once.
 export function FormField({ id, label, error, action, ...inputProps }: FormFieldProps) {
   return (
     <div>
@@ -21,7 +18,7 @@ export function FormField({ id, label, error, action, ...inputProps }: FormField
           id={id}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`h-13 w-full rounded-full border border-line bg-field px-5 outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 aria-invalid:border-danger ${action ? "pr-14" : ""}`}
+          className={`h-15 w-full rounded-md border border-line bg-white/50 px-5 outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 aria-invalid:border-danger ${action ? "pr-14" : ""}`}
           {...inputProps}
         />
         {action && (
@@ -29,7 +26,7 @@ export function FormField({ id, label, error, action, ...inputProps }: FormField
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 pl-2 text-sm text-danger">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-danger">
           {error}
         </p>
       )}

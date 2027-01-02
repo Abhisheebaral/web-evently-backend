@@ -29,6 +29,10 @@ export class RegisterDto {
   @IsNotEmpty({ message: "Email is required" })
   email!: string;
 
+  @Matches(/^\d{10}$/, { message: "Enter a 10-digit phone number" })
+  @IsNotEmpty({ message: "Phone number is required" })
+  phone!: string;
+
   @Matches(/\d/, { message: "Password must include a number" })
   @MinLength(6, { message: "Password must be at least 6 characters" })
   @IsNotEmpty({ message: "Password is required" })

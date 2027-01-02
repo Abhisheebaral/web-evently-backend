@@ -16,7 +16,7 @@ export function RegisterForm() {
     formState: { errors },
   } = useForm<RegisterDto>({
     resolver,
-    defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
+    defaultValues: { name: "", email: "", phone: "", password: "", confirmPassword: "" },
   });
 
   const onSubmit = () => {
@@ -24,29 +24,37 @@ export function RegisterForm() {
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit(onSubmit)}
-      className="space-y-5 rounded-3xl bg-white p-6 shadow-lg shadow-forest/10 sm:p-8"
-    >
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <FormField
         id="name"
-        label="Full name"
+        label="Your name"
+        placeholder="Abhishree Baral"
         autoComplete="name"
         error={errors.name?.message}
         {...register("name")}
       />
       <FormField
         id="email"
-        label="Email"
+        label="Email address"
+        placeholder="you@example.com"
         type="email"
         autoComplete="email"
         error={errors.email?.message}
         {...register("email")}
       />
+      <FormField
+        id="phone"
+        label="Phone number"
+        placeholder="98XXXXXXXX"
+        type="tel"
+        autoComplete="tel"
+        error={errors.phone?.message}
+        {...register("phone")}
+      />
       <PasswordField
         id="password"
         label="Password"
+        placeholder="Create a password"
         autoComplete="new-password"
         error={errors.password?.message}
         {...register("password")}
@@ -54,15 +62,16 @@ export function RegisterForm() {
       <PasswordField
         id="confirmPassword"
         label="Confirm password"
+        placeholder="Type your password again"
         autoComplete="new-password"
         error={errors.confirmPassword?.message}
         {...register("confirmPassword")}
       />
       <button
         type="submit"
-        className="h-13 w-full cursor-pointer rounded-full bg-forest-dark font-medium text-white shadow-md hover:bg-forest"
+        className="h-16 w-full cursor-pointer rounded-md bg-forest font-semibold text-white shadow-lg shadow-forest/10 hover:bg-forest-dark"
       >
-        Create account
+        Create an account &nbsp; →
       </button>
     </form>
   );

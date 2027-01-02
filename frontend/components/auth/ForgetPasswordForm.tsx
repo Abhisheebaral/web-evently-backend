@@ -23,17 +23,11 @@ export function ForgetPasswordForm() {
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit(onSubmit)}
-      className="space-y-5 rounded-3xl bg-white p-6 shadow-lg shadow-forest/10 sm:p-8"
-    >
-      <p className="text-sm text-muted">
-        Enter your email and we will send you a link to reset your password.
-      </p>
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <FormField
         id="email"
-        label="Email"
+        label="Email address"
+        placeholder="you@example.com"
         type="email"
         autoComplete="email"
         error={errors.email?.message}
@@ -41,9 +35,9 @@ export function ForgetPasswordForm() {
       />
       <button
         type="submit"
-        className="h-13 w-full cursor-pointer rounded-full bg-forest-dark font-medium text-white shadow-md hover:bg-forest"
+        className="h-16 w-full cursor-pointer rounded-md bg-forest font-semibold text-white shadow-lg shadow-forest/10 hover:bg-forest-dark"
       >
-        Send reset link
+        Send reset link &nbsp; →
       </button>
     </form>
   );

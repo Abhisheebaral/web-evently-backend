@@ -8,15 +8,16 @@ export const metadata: Metadata = { title: "Create account | Evently" };
 export default function RegisterPage() {
   return (
     <AuthFrame
-      eyebrow="Join Evently"
-      title="Create your account"
+      eyebrow="Your next chapter awaits"
+      title="Your story"
+      accent="starts here."
+      subtitle="Make room for something wonderful."
       image="/images/register.png"
     >
       <RegisterForm />
-      <p className="mt-6 text-center text-sm text-muted">
-        Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-ink underline underline-offset-4">
-          Log in
+      <p className="mt-8 text-center text-sm">
+        <Link href="/login" className="border-b border-muted/40 pb-1 font-semibold text-ink">
+          Back to log in →
         </Link>
       </p>
     </AuthFrame>

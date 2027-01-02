@@ -8,15 +8,16 @@ export const metadata: Metadata = { title: "Log in | Evently" };
 export default function LoginPage() {
   return (
     <AuthFrame
-      eyebrow="Welcome back"
-      title="Log in to your events"
-      image="/images/login.png"
+      eyebrow="Your next chapter awaits"
+      title="Welcome back."
+      subtitle="Sign in to plan your next beautiful gathering."
+      image="/images/couple.jpg"
     >
       <LoginForm />
-      <p className="mt-6 text-center text-sm text-muted">
-        New to Evently?{" "}
-        <Link href="/register" className="font-semibold text-ink underline underline-offset-4">
-          Create an account
+      <p className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
+        New to Evently?
+        <Link href="/register" className="border-b border-muted/40 pb-1 font-semibold text-ink">
+          Create an account →
         </Link>
       </p>
     </AuthFrame>

@@ -18,7 +18,7 @@ export function LoginForm() {
     formState: { errors },
   } = useForm<LoginDto>({
     resolver,
-    defaultValues: { email: "", password: "" },
+    defaultValues: { email: "", password: "", remember: false },
   });
 
   // Runs only when every validation rule passes.
@@ -27,14 +27,11 @@ export function LoginForm() {
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit(onSubmit)}
-      className="space-y-5 rounded-3xl bg-white p-6 shadow-lg shadow-forest/10 sm:p-8"
-    >
+    <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <FormField
         id="email"
-        label="Email"
+        label="Email address"
+        placeholder="you@example.com"
         type="email"
         autoComplete="email"
         error={errors.email?.message}
@@ -44,22 +41,27 @@ export function LoginForm() {
       <PasswordField
         id="password"
         label="Password"
+        placeholder="Enter your password"
         autoComplete="current-password"
         error={errors.password?.message}
         {...register("password")}
       />
 
-      <div className="text-right">
-        <Link href="/forget-password" className="text-sm text-rust hover:underline">
+      <div className="flex items-center justify-between text-sm">
+        <label className="flex cursor-pointer items-center gap-2 text-muted">
+          <input type="checkbox" className="size-4 accent-forest" {...register("remember")} />
+          Remember me
+        </label>
+        <Link href="/forget-password" className="hover:underline">
           Forgot password?
         </Link>
       </div>
 
       <button
         type="submit"
-        className="h-13 w-full cursor-pointer rounded-full bg-forest-dark font-medium text-white shadow-md hover:bg-forest"
+        className="h-16 w-full cursor-pointer rounded-md bg-forest font-semibold text-white shadow-lg shadow-forest/10 hover:bg-forest-dark"
       >
-        Log in
+        Log in &nbsp; →
       </button>
     </form>
   );
